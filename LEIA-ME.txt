@@ -1,0 +1,12 @@
+RPG MASTER SET — PRÉVIA DA CENTRAL DA CAMPANHA
+
+1. Extraia o ZIP inteiro.
+2. Abra “Abrir previa da Central.exe” e mantenha a janela aberta.
+3. Em Suas campanhas, selecione Mesa de demonstração.
+4. Na Central da campanha, abra Mapas e selecione Vale do Farol.
+   Abrir cadernos volta ao fluxo de caderno demonstrativo.
+
+Se o navegador não abrir, acesse http://127.0.0.1:8155/ nessa máquina.
+A prévia usa uma mesa fictícia e funciona no navegador local.
+As alterações em mapas desta demonstração são temporárias e se perdem ao
+recarregar a página. Não use esta versão para jogar a sua campanha.
