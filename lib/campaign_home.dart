@@ -5,11 +5,13 @@ class CampaignHomeScreen extends StatelessWidget {
     super.key,
     required this.campaignName,
     required this.onOpenNotebook,
+    required this.onOpenMaps,
     required this.onBack,
   });
 
   final String campaignName;
   final VoidCallback onOpenNotebook;
+  final VoidCallback onOpenMaps;
   final VoidCallback onBack;
 
   @override
@@ -94,6 +96,16 @@ class CampaignHomeScreen extends StatelessWidget {
                                           ),
                                     ),
                                   ),
+                                  const SizedBox(height: 8),
+                                  OutlinedButton.icon(
+                                    onPressed: onOpenMaps,
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: const Color(0xfffff4e4),
+                                      backgroundColor: const Color(0xad101524),
+                                    ),
+                                    icon: const Icon(Icons.map_outlined),
+                                    label: const Text('Mapas'),
+                                  ),
                                   const SizedBox(height: 18),
                                   FilledButton.icon(
                                     onPressed: onOpenNotebook,
@@ -123,10 +135,6 @@ class CampaignHomeScreen extends StatelessWidget {
                       spacing: 10,
                       runSpacing: 8,
                       children: [
-                        Chip(
-                          avatar: Icon(Icons.map_outlined),
-                          label: Text('Mapas'),
-                        ),
                         Chip(
                           avatar: Icon(Icons.extension_outlined),
                           label: Text('Puzzles'),

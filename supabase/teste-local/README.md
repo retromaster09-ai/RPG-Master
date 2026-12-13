@@ -33,6 +33,8 @@ schemas. A partir da raiz do projeto:
     psql -v ON_ERROR_STOP=1 -f "supabase/legado-0.16.2/$script.sql"
   done < supabase/teste-local/ordem.txt
   psql -v ON_ERROR_STOP=1 -f supabase/teste-local/permissoes.sql
+  psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261213231519_campaign_maps.sql
+  psql -v ON_ERROR_STOP=1 -f supabase/teste-local/mapas.sql
 )
 ```
 

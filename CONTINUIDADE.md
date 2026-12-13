@@ -8,8 +8,18 @@ Central. O código da Central está em `lib/campaign_home.dart`. A integração
 está em `CampaignScreen`, no arquivo `lib/main.dart`. O teste de navegação em
 `test/campaigns_test.dart` cobre largura de celular e de PC.
 
-A Central já indica Mapas, Puzzles, Personagem e Lojas como áreas planejadas.
-O próximo incremento é Mapas. A versão final dos Cadernos aprovada pelo mestre
+A Central abre **Mapas**. O mestre cria um rascunho, envia uma imagem PNG ou
+JPEG, abre o mapa com zoom e pode publicar ou retirar a publicação. Os jogadores
+podem abrir os mapas publicados de sua mesa. Rascunhos e arquivos de imagem
+usam as permissões do servidor e um bucket privado. As validações de acesso
+ficam em `supabase/teste-local/mapas.sql` e usam o esquema mínimo de teste.
+A migração `20261213231519_campaign_maps.sql` deve ser aplicada primeiro ao
+projeto de teste, onde o fluxo de upload precisa ser conferido antes da entrega
+para a mesa. A próxima etapa de Mapas é adicionar pins compartilhados e o
+vínculo do pin a outro mapa liberado pelo mestre. Puzzles, Personagem e Lojas
+seguem como áreas planejadas.
+
+A versão final dos Cadernos aprovada pelo mestre
 foi distribuída até a dev.34 para PC e dev.33 para Android. O commit público
 `de7591d8e59f46105c9b2a9e839655dda2940410` contém esses pacotes compilados no
 histórico, mas a última árvore de fonte publicada antes da Central era a

@@ -618,12 +618,14 @@ void main() {
       await tester.binding.setSurfaceSize(Size(width, 800));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       var notebookOpened = false;
+      var mapsOpened = false;
       var returned = false;
       await tester.pumpWidget(
         MaterialApp(
           home: CampaignHomeScreen(
             campaignName: campaign.name,
             onOpenNotebook: () => notebookOpened = true,
+            onOpenMaps: () => mapsOpened = true,
             onBack: () => returned = true,
           ),
         ),
@@ -631,6 +633,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('O farol'), findsOneWidget);
       expect(find.text('Mapas'), findsOneWidget);
+      await tester.tap(find.text('Mapas'));
+      expect(mapsOpened, isTrue);
       await tester.tap(find.text('Abrir cadernos'));
       expect(notebookOpened, isTrue);
       await tester.tap(find.byType(BackButton));

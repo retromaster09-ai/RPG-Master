@@ -12,6 +12,7 @@ import 'accounts.dart';
 import 'campaign_access.dart';
 import 'campaign_cover.dart';
 import 'campaign_home.dart';
+import 'campaign_maps.dart';
 import 'campaigns.dart';
 import 'chronicle_export.dart';
 import 'cover_frame.dart';
@@ -426,6 +427,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
   late Future<List<Campaign>> _campaigns = _loadCampaigns();
   Campaign? _selected;
   bool _notebookOpen = false;
+  bool _mapsOpen = false;
   bool _accountOpen = false;
   Set<String> _hiddenCampaigns = {};
   bool _showHiddenCampaigns = false;
@@ -576,10 +578,21 @@ class _CampaignScreenState extends State<CampaignScreen> {
     }
     final campaign = _selected;
     if (campaign != null) {
+      final isOwner = campaign.ownerId == widget.userId;
+      if (_mapsOpen) {
+        return CampaignMapsScreen(
+          key: ValueKey(campaign.id),
+          client: widget.client,
+          campaignId: campaign.id,
+          isOwner: isOwner,
+          onBack: () => setState(() => _mapsOpen = false),
+        );
+      }
       if (!_notebookOpen) {
         return CampaignHomeScreen(
           campaignName: campaign.name,
           onOpenNotebook: () => setState(() => _notebookOpen = true),
+          onOpenMaps: () => setState(() => _mapsOpen = true),
           onBack: () => setState(() => _selected = null),
         );
       }
@@ -587,7 +600,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
         key: ValueKey(campaign.id),
         campaign: campaign,
         repository: _repository,
-        isOwner: campaign.ownerId == widget.userId,
+        isOwner: isOwner,
         offlineStorage: _offlineStorage,
         isCurrentAccount: () => _currentAccount,
         onBack: () => setState(() => _notebookOpen = false),
