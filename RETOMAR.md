@@ -1,5 +1,9 @@
 # Retomar o RPG Master Set
 
+Para continuar a fase atual em outra máquina ou em outro chat, comece pelo
+[guia de continuidade e backup](CONTINUIDADE.md). O histórico abaixo cobre
+a reconstrução e as decisões anteriores do Caderno.
+
 Este arquivo resume as decisões para continuar a reconstrução em outro
 chat. Leia também o README e o histórico Git. Desde 0.17.0-dev.13,
 o caderno abre em um índice do [modelo dos jogadores](MODELO_CADERNO.md)

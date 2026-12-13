@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rpg_master_set/campaign_cover.dart';
+import 'package:rpg_master_set/campaign_home.dart';
 import 'package:rpg_master_set/campaigns.dart';
 import 'package:rpg_master_set/hypotheses.dart';
 import 'package:rpg_master_set/main.dart';
@@ -609,6 +610,36 @@ void main() {
     await tester.tap(find.byTooltip('Adicionar capa'));
     expect(editing, isTrue);
   });
+
+  for (final width in [360.0, 1440.0]) {
+    testWidgets('a central permite abrir os cadernos e voltar em $width px', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(Size(width, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var notebookOpened = false;
+      var returned = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CampaignHomeScreen(
+            campaignName: campaign.name,
+            onOpenNotebook: () => notebookOpened = true,
+            onBack: () => returned = true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('O farol'), findsOneWidget);
+      expect(find.text('Mapas'), findsOneWidget);
+      await tester.tap(find.text('Abrir cadernos'));
+      expect(notebookOpened, isTrue);
+      await tester.tap(find.byType(BackButton));
+      expect(returned, isTrue);
+      returned = false;
+      await tester.binding.handlePopRoute();
+      expect(returned, isTrue);
+    });
+  }
 
   testWidgets('as crônicas mostram datas antigas e mudam a ordem por data', (
     tester,
