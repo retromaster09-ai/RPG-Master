@@ -28,6 +28,14 @@ Antes de distribuir uma atualização para a mesa, recupere ou reaplique as
 mudanças da dev.30 à dev.34 e valide a galeria, os enquadramentos salvos,
 o backup JSON das posições e os sons. Compare com os pacotes existentes.
 
+## Prévia da Central no Windows
+
+O ZIP de demonstração abre em `127.0.0.1:8155`, em uma origem separada
+da versão usada pela mesa. Em **Suas campanhas**, selecione **Mesa de
+demonstração → Mapas → Vale do Farol**. A prévia usa dados simulados no
+navegador e testes de upload descartáveis. Veja o
+[pacote de prévia](downloads/RPG-Master-Set-Previa-Central-Windows-x64.zip).
+
 ## Decisões para os próximos módulos
 
 1. **Mapas.** O mestre envia uma imagem regional e publica quando desejar. Os
